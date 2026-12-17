@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نور — مساعد منصة خدماتي</title>
+    <style>
+        :root {
+            --bg-main: #212121;
+            --bg-sidebar: #171717;
+            --bg-surface: #2f2f2f;
+            --bg-surface-hover: #3a3a3a;
+            --text-primary: #ececec;
+            --text-secondary: #a1a1aa;
+            --accent: #10a37f;
+            --accent-hover: #0d8a6a;
+            --border: #383838;
+            --user-bubble: #2f2f2f;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            gap: 14px;
+        }
+
+        .new-chat-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 12px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+            .new-chat-btn:hover {
+                background-color: var(--bg-surface);
+            }
+
+        .sidebar-section-title {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        .session-card {
+            background: var(--bg-surface);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            word-break: break-all;
+        }
+
+            .session-card strong {
+                color: var(--text-primary);
+                display: block;
+                margin-bottom: 4px;
+            }
+
+        .api-config {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+            .api-config input {
+                background: var(--bg-surface);
+                border: 1px solid var(--border);
+                color: var(--text-primary);
+                padding: 8px 10px;
+                border-radius: 8px;
+                font-size: 12px;
+                direction: ltr;
+            }
+
+        /* Main Chat Container */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: relative;
+        }
+
+        .chat-header {
+            padding: 14px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .model-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        /* Messages Area */
+        .messages-wrapper {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .messages-list {
+            width: 100%;
+            max-width: 780px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .welcome-screen {
+            margin: auto;
+            text-align: center;
+            max-width: 620px;
+            padding: 20px;
+        }
+
+            .welcome-screen h1 {
+                font-size: 26px;
+                margin-bottom: 10px;
+            }
+
+            .welcome-screen p {
+                color: var(--text-secondary);
+                font-size: 14px;
+                margin-bottom: 24px;
+            }
+
+        .quick-prompts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        .prompt-chip {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 12px 14px;
+            border-radius: 12px;
+            text-align: right;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+            .prompt-chip:hover {
+                background: var(--bg-surface-hover);
+                border-color: #52525b;
+            }
+
+        /* Message Rows */
+        .message-row {
+            display: flex;
+            gap: 14px;
+            width: 100%;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+            .message-row.user {
+                justify-content: flex-end;
+            }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+            .avatar.assistant {
+                background-color: var(--accent);
+                color: #fff;
+            }
+
+        .bubble {
+            max-width: 82%;
+            line-height: 1.65;
+            font-size: 15px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .message-row.user .bubble {
+            background-color: var(--user-bubble);
+            padding: 12px 18px;
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-row.assistant .bubble {
+            padding: 4px 0;
+            color: var(--text-primary);
+        }
+
+        /* Payment Action Box inside Chat */
+        .payment-box {
+            margin-top: 12px;
+            background: #1a2e28;
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+            .payment-box span {
+                font-size: 13px;
+                color: #d1fae5;
+            }
+
+        .pay-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            .pay-btn:hover {
+                background: var(--accent-hover);
+            }
+
+            .pay-btn:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+
+        /* Typing Indicator */
+        .typing {
+            display: inline-flex;
+            gap: 5px;
+            padding: 10px 0;
+        }
+
+            .typing span {
+                width: 7px;
+                height: 7px;
+                background: var(--text-secondary);
+                border-radius: 50%;
+                animation: bounce 1.2s infinite ease-in-out;
+            }
+
+                .typing span:nth-child(2) {
+                    animation-delay: 0.2s;
+                }
+
+                .typing span:nth-child(3) {
+                    animation-delay: 0.4s;
+                }
+
+        /* Input Area */
+        .input-area {
+            padding: 14px 16px 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .input-box {
+            width: 100%;
+            max-width: 780px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+            .input-box:focus-within {
+                border-color: #6b7280;
+            }
+
+        textarea {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 15px;
+            resize: none;
+            max-height: 160px;
+            line-height: 1.5;
+            outline: none;
+            padding: 4px 0;
+        }
+
+        .send-btn {
+            background: var(--text-primary);
+            color: var(--bg-main);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+
+            .send-btn:disabled {
+                opacity: 0.35;
+                cursor: not-allowed;
+            }
+
+        .footer-hint {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        @keyframes bounce {
+            0%, 80%, 100% {
+                transform: scale(0.7);
+                opacity: 0.5;
+            }
+
+            40% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <button class="new-chat-btn" onclick="startNewSession()">
+            <span>+ محادثة جديدة</span>
+            <span>✎</span>
+        </button>
+
+        <div class="sidebar-section-title">الجلسة الحالية</div>
+        <div class="session-card">
+            <strong>Session ID</strong>
+            <span id="sessionDisplay"></span>
+        </div>
+
+        <div class="api-config">
+            <label for="apiBaseInput">رابط السيرفر (API Base URL):</label>
+            <input id="apiBaseInput" type="text" value="" placeholder="اتركه فارغاً لنفس السيرفر" />
+        </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-container">
+        <header class="chat-header">
+            <div class="model-badge">
+                <span class="status-dot"></span>
+                <span>نور — مساعد منصة خدماتي</span>
+            </div>
+            <button class="new-chat-btn" style="padding: 6px 12px; font-size: 12px;" onclick="startNewSession()">
+                مسح / جلسة جديدة
+            </button>
+        </header>
+
+        <div class="messages-wrapper" id="messagesWrapper">
+            <div class="messages-list" id="messagesList">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <h1>أهلاً بك في منصة خدماتي</h1>
+                    <p>معك <strong>نور</strong>، مساعدك الذكي. يمكنني مساعدتك في البحث عن الخدمات المتاحة، إنشاء حجز جديد، أو الاستعلام عن حالة حجزك.</p>
+                    <div class="quick-prompts">
+                        <button class="prompt-chip" onclick="sendQuickPrompt('إيه خدمات الصيانة المنزلية المتاحة وأسعارها؟')">
+                            🔍 عرض خدمات الصيانة وأسعارها
+                        </button>
+                        <button class="prompt-chip" onclick="sendQuickPrompt('عاوز أحجز صيانة تكييف سبليت باسم أحمد محمد يوم الخميس الساعة 4 عصراً')">
+                            📅 حجز خدمة صيانة تكييف
+                        </button>
+                        <button class="prompt-chip" onclick="sendQuickPrompt('استعلم عن حالة الحجز رقم BK-2001')">
+                            📋 الاستعلام عن حجز BK-2001
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="input-box">
+                <textarea id="chatInput" rows="1" placeholder="اكتب رسالتك هنا... (Enter للإرسال، Shift+Enter لسطر جديد)"></textarea>
+                <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="إرسال">↑</button>
+            </div>
+            <div class="footer-hint">متصل بـ llama-server (Qwen) مع دعم البث الحي واستدعاء الأدوات وقاعدة بيانات SQLite</div>
+        </div>
+    </main>
+
+    <script>
+        const messagesList = document.getElementById("messagesList");
+        const messagesWrapper = document.getElementById("messagesWrapper");
+        const welcomeScreen = document.getElementById("welcomeScreen");
+        const chatInput = document.getElementById("chatInput");
+        const sendBtn = document.getElementById("sendBtn");
+        const sessionDisplay = document.getElementById("sessionDisplay");
+        const apiBaseInput = document.getElementById("apiBaseInput");
+
+        let sessionId = localStorage.getItem("agent_session_id") || generateSessionId();
+        localStorage.setItem("agent_session_id", sessionId);
+        sessionDisplay.textContent = sessionId;
+
+        function generateSessionId() {
+            return "sess-" + Math.random().toString(36).substring(2, 10);
+        }
+
+        function getApiBase() {
+            return apiBaseInput.value.trim().replace(/\/$/, "");
+        }
+
+        function startNewSession() {
+            sessionId = generateSessionId();
+            localStorage.setItem("agent_session_id", sessionId);
+            sessionDisplay.textContent = sessionId;
+            messagesList.innerHTML = "";
+            messagesList.appendChild(welcomeScreen);
+            welcomeScreen.style.display = "block";
+        }
+
+        function scrollToBottom() {
+            messagesWrapper.scrollTop = messagesWrapper.scrollHeight;
+        }
+
+        chatInput.addEventListener("input", () => {
+            chatInput.style.height = "auto";
+            chatInput.style.height = Math.min(chatInput.scrollHeight, 160) + "px";
+        });
+
+        chatInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        function sendQuickPrompt(text) {
+            chatInput.value = text;
+            sendMessage();
+        }
+
+        function appendMessage(role, text) {
+            if (welcomeScreen) welcomeScreen.style.display = "none";
+
+            const row = document.createElement("div");
+            row.className = `message-row ${role}`;
+
+            if (role === "assistant") {
+                const avatar = document.createElement("div");
+                avatar.className = "avatar assistant";
+                avatar.textContent = "نور";
+                row.appendChild(avatar);
+            }
+
+            const bubble = document.createElement("div");
+            bubble.className = "bubble";
+            bubble.textContent = text;
+
+            if (role === "assistant") {
+                attachPaymentBoxIfNeeded(bubble, text);
+            }
+
+            row.appendChild(bubble);
+            messagesList.appendChild(row);
+            scrollToBottom();
+        }
+
+        function createAssistantBubble() {
+            if (welcomeScreen) welcomeScreen.style.display = "none";
+
+            const row = document.createElement("div");
+            row.className = "message-row assistant";
+
+            const avatar = document.createElement("div");
+            avatar.className = "avatar assistant";
+            avatar.textContent = "نور";
+
+            const bubble = document.createElement("div");
+            bubble.className = "bubble";
+
+            row.appendChild(avatar);
+            row.appendChild(bubble);
+            messagesList.appendChild(row);
+            scrollToBottom();
+            return bubble;
+        }
+
+        function attachPaymentBoxIfNeeded(bubble, text) {
+            const bookingMatch = text.match(/\bBK-\d+\b/i);
+            const isAlreadySettled = /\b(confirmed|cancelled)\b|مؤكد|ملغي/i.test(text);
+            const isPending = /pendingpayment|pending|بانتظار التأكيد|بانتظار الدفع/i.test(text);
+
+            if (bookingMatch && !isAlreadySettled && isPending) {
+                const bookingCode = bookingMatch[0].toUpperCase();
+                const payBox = document.createElement("div");
+                payBox.className = "payment-box";
+                payBox.innerHTML = `
+                    <span>الحجز <strong>${bookingCode}</strong> بانتظار التأكيد والدفع</span>
+                    <button class="pay-btn" onclick="confirmBookingPayment('${bookingCode}', this)">
+                        تأكيد ودفع الآن
+                    </button>
+                `;
+                bubble.appendChild(payBox);
+                scrollToBottom();
+            }
+        }
+
+        async function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            chatInput.value = "";
+            chatInput.style.height = "auto";
+            sendBtn.disabled = true;
+
+            appendMessage("user", text);
+            const bubble = createAssistantBubble();
+            bubble.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
+
+            let startedStreaming = false;
+            let fullReply = "";
+
+            try {
+                const res = await fetch(`${getApiBase()}/api/agent/chat/stream`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ sessionId, message: text })
+                });
+
+                if (!res.ok || !res.body) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+
+                const reader = res.body.getReader();
+                const decoder = new TextDecoder("utf-8");
+                let buffer = "";
+
+                while (true) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+
+                    buffer += decoder.decode(value, { stream: true });
+                    const lines = buffer.split(/\r?\n/);
+                    buffer = lines.pop() ?? "";
+
+                    for (const rawLine of lines) {
+                        const line = rawLine.trim();
+                        if (!line.startsWith("data:")) continue;
+
+                        const jsonStr = line.slice(5).trim();
+                        if (!jsonStr || jsonStr === "[DONE]") continue;
+
+                        const payload = JSON.parse(jsonStr);
+                        const delta = payload.Delta ?? payload.delta ?? "";
+                        const isDone = Boolean(payload.Done ?? payload.done);
+                        const finalText = payload.FullReply ?? payload.fullReply ?? "";
+
+                        if (delta) {
+                            if (!startedStreaming) {
+                                bubble.textContent = "";
+                                startedStreaming = true;
+                            }
+                            fullReply += delta;
+                            bubble.textContent = fullReply;
+                            scrollToBottom();
+                        }
+
+                        if (isDone && finalText) {
+                            fullReply = finalText;
+                            bubble.textContent = fullReply;
+                            startedStreaming = true;
+                            scrollToBottom();
+                        }
+                    }
+                }
+
+                if (!startedStreaming && !fullReply) {
+                    bubble.textContent = "لم يتم استلام رد.";
+                }
+
+                attachPaymentBoxIfNeeded(bubble, fullReply);
+            } catch (err) {
+                bubble.textContent = `حدث خطأ أثناء الاتصال بالسيرفر: ${err.message}`;
+            } finally {
+                sendBtn.disabled = false;
+                chatInput.focus();
+            }
+        }
+
+        async function confirmBookingPayment(bookingCode, btnElement) {
+            btnElement.disabled = true;
+            btnElement.textContent = "جاري التأكيد...";
+
+            try {
+                const res = await fetch(`${getApiBase()}/api/bookings/${bookingCode}/confirm-payment`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ paymentReference: "PAY-" + Date.now() })
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.message || "فشل تأكيد الدفع");
+                }
+
+                btnElement.textContent = "تم التأكيد والدفع";
+                appendMessage("assistant", `تم تأكيد الدفع بنجاح للحجز ${bookingCode}، وأصبحت حالته الآن: Confirmed.`);
+            } catch (err) {
+                btnElement.disabled = false;
+                btnElement.textContent = "إعادة المحاولة";
+                appendMessage("assistant", `تعذر تأكيد الدفع للحجز ${bookingCode}: ${err.message}`);
+            }
+        }
+    </script>
+</body>
+</html>

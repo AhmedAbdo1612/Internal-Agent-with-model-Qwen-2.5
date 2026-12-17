@@ -1,0 +1,106 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\v-internal-agent\\Api-Internal-Agent\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{76EA143D-AB43-47AC-79AE-B03AA5777CF9}|Api-Internal-Agent.csproj|d:\\v-internal-agent\\api-internal-agent\\common\\ai\\agenttools\\searchservicestool.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{76EA143D-AB43-47AC-79AE-B03AA5777CF9}|Api-Internal-Agent.csproj|solutionrelative:common\\ai\\agenttools\\searchservicestool.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{76EA143D-AB43-47AC-79AE-B03AA5777CF9}|Api-Internal-Agent.csproj|d:\\v-internal-agent\\api-internal-agent\\features\\agentchat\\chathandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{76EA143D-AB43-47AC-79AE-B03AA5777CF9}|Api-Internal-Agent.csproj|solutionrelative:features\\agentchat\\chathandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{76EA143D-AB43-47AC-79AE-B03AA5777CF9}|Api-Internal-Agent.csproj|d:\\v-internal-agent\\api-internal-agent\\common\\ai\\agentfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{76EA143D-AB43-47AC-79AE-B03AA5777CF9}|Api-Internal-Agent.csproj|solutionrelative:common\\ai\\agentfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{76EA143D-AB43-47AC-79AE-B03AA5777CF9}|Api-Internal-Agent.csproj|d:\\v-internal-agent\\api-internal-agent\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{76EA143D-AB43-47AC-79AE-B03AA5777CF9}|Api-Internal-Agent.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{76EA143D-AB43-47AC-79AE-B03AA5777CF9}|Api-Internal-Agent.csproj|d:\\v-internal-agent\\api-internal-agent\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{76EA143D-AB43-47AC-79AE-B03AA5777CF9}|Api-Internal-Agent.csproj|solutionrelative:wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\v-internal-agent\\Api-Internal-Agent\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\v-internal-agent\\Api-Internal-Agent\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T13:10:41.22Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SearchServicesTool.cs",
+              "DocumentMoniker": "D:\\v-internal-agent\\Api-Internal-Agent\\Common\\AI\\AgentTools\\SearchServicesTool.cs",
+              "RelativeDocumentMoniker": "Common\\AI\\AgentTools\\SearchServicesTool.cs",
+              "ToolTip": "D:\\v-internal-agent\\Api-Internal-Agent\\Common\\AI\\AgentTools\\SearchServicesTool.cs",
+              "RelativeToolTip": "Common\\AI\\AgentTools\\SearchServicesTool.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAowEUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T13:08:39.005Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ChatHandler.cs",
+              "DocumentMoniker": "D:\\v-internal-agent\\Api-Internal-Agent\\Features\\AgentChat\\ChatHandler.cs",
+              "RelativeDocumentMoniker": "Features\\AgentChat\\ChatHandler.cs",
+              "ToolTip": "D:\\v-internal-agent\\Api-Internal-Agent\\Features\\AgentChat\\ChatHandler.cs",
+              "RelativeToolTip": "Features\\AgentChat\\ChatHandler.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAowDIAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T11:55:12.421Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AgentFactory.cs",
+              "DocumentMoniker": "D:\\v-internal-agent\\Api-Internal-Agent\\Common\\AI\\AgentFactory.cs",
+              "RelativeDocumentMoniker": "Common\\AI\\AgentFactory.cs",
+              "ToolTip": "D:\\v-internal-agent\\Api-Internal-Agent\\Common\\AI\\AgentFactory.cs",
+              "RelativeToolTip": "Common\\AI\\AgentFactory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T11:38:27.46Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "index.html",
+              "DocumentMoniker": "D:\\v-internal-agent\\Api-Internal-Agent\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "wwwroot\\index.html",
+              "ToolTip": "D:\\v-internal-agent\\Api-Internal-Agent\\wwwroot\\index.html",
+              "RelativeToolTip": "wwwroot\\index.html",
+              "ViewState": "AgIAAH4CAAAAAAAAAAAAALQCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-12-16T11:30:08.348Z",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

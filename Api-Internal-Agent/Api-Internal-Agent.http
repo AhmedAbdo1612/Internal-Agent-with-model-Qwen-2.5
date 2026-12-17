@@ -1,0 +1,6 @@
+@Api_Internal_Agent_HostAddress = http://localhost:5095
+
+GET {{Api_Internal_Agent_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

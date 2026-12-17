@@ -1,0 +1,73 @@
+[
+  {
+    "ContainingType": "Api_Internal_Agent.Features.AgentChat.ChatEndpoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapChatEndpoint\u003Eb__0_0",
+    "RelativePath": "api/agent/chat",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Api_Internal_Agent.Features.AgentChat.ChatRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Api_Internal_Agent.Features.AgentChat.ChatEndpoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapChatEndpoint\u003Eb__0_1",
+    "RelativePath": "api/agent/chat/stream",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Api_Internal_Agent.Features.AgentChat.ChatRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Api_Internal_Agent.Features.Booking.ConfirmBookingEndpoint\u002B\u003C\u003Ec",
+    "Method": "\u003CMapConfirmBookingEndpoint\u003Eb__0_0",
+    "RelativePath": "api/bookings/{bookingCode}/confirm-payment",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "bookingCode",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "Api_Internal_Agent.Features.Booking.ConfirmPaymentRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  }
+]
